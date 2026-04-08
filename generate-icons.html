@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head><title>Icon Generator</title></head>
+<body>
+<h2 style="font-family:sans-serif">Generating icons... check your downloads folder</h2>
+<canvas id="c"></canvas>
+<script>
+function drawIcon(size) {
+  const canvas = document.getElementById('c');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Background gradient
+  const grad = ctx.createLinearGradient(0, 0, size, size);
+  grad.addColorStop(0, '#1a1d2e');
+  grad.addColorStop(1, '#0f172a');
+  ctx.fillStyle = grad;
+  const r = size * 0.22;
+  ctx.beginPath();
+  ctx.moveTo(r, 0);
+  ctx.lineTo(size - r, 0);
+  ctx.quadraticCurveTo(size, 0, size, r);
+  ctx.lineTo(size, size - r);
+  ctx.quadraticCurveTo(size, size, size - r, size);
+  ctx.lineTo(r, size);
+  ctx.quadraticCurveTo(0, size, 0, size - r);
+  ctx.lineTo(0, r);
+  ctx.quadraticCurveTo(0, 0, r, 0);
+  ctx.closePath();
+  ctx.fill();
+
+  // Center circle glow
+  const glow = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size*0.35);
+  glow.addColorStop(0, 'rgba(0,201,177,0.25)');
+  glow.addColorStop(1, 'rgba(0,201,177,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, size, size);
+
+  // Icon box (layers icon)
+  const cx = size / 2;
+  const cy = size / 2;
+  const s = size * 0.28;
+
+  function drawLayer(yOffset, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const lg = ctx.createLinearGradient(cx - s, cy, cx + s, cy + yOffset + s * 0.4);
+    lg.addColorStop(0, '#00c9b1');
+    lg.addColorStop(1, '#3b82f6');
+    ctx.fillStyle = lg;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + yOffset - s * 0.25);
+    ctx.lineTo(cx + s, cy + yOffset);
+    ctx.lineTo(cx, cy + yOffset + s * 0.25);
+    ctx.lineTo(cx - s, cy + yOffset);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  drawLayer(-s * 0.55, 0.5);
+  drawLayer(0, 0.8);
+  drawLayer(s * 0.55, 1);
+
+  return canvas.toDataURL('image/png');
+}
+
+function download(dataUrl, filename) {
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = filename;
+  a.click();
+}
+
+// Generate after small delay
+setTimeout(() => {
+  download(drawIcon(192), 'icon-192.png');
+  setTimeout(() => {
+    download(drawIcon(512), 'icon-512.png');
+    document.body.innerHTML += '<p style="font-family:sans-serif;color:green">✅ Done! Move icon-192.png and icon-512.png into the <b>icons/</b> folder.</p>';
+  }, 500);
+}, 300);
+</script>
+</body>
+</html>

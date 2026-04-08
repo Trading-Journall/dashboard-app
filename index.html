@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Inventory"/>
+  <meta name="theme-color" content="#1a1d2e"/>
+  <meta name="description" content="Inventory Management Dashboard"/>
+
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"/>
+
+  <title>Inventory Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- MOBILE HEADER (shown on mobile only) -->
+<header class="mobile-header">
+  <button class="mob-menu-btn" id="mobMenuBtn">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+  <div class="mob-logo">
+    <div class="logo-icon-sm"><i class="fa-solid fa-layer-group"></i></div>
+    <span>Inventory</span>
+  </div>
+  <div class="mob-header-right">
+    <button class="icon-btn sm"><i class="fa-regular fa-bell"></i><span class="badge">5</span></button>
+    <div class="user-avatar sm">
+      <img src="https://i.pravatar.cc/40?img=68" alt="User" />
+    </div>
+  </div>
+</header>
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><i class="fa-solid fa-layer-group"></i></div>
+    <span class="logo-text">Inventory</span>
+    <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-table-columns"></i></button>
+  </div>
+
+  <!-- User profile in sidebar (mobile) -->
+  <div class="sidebar-user">
+    <img src="https://i.pravatar.cc/40?img=68" alt="User" />
+    <div class="sidebar-user-info">
+      <span class="sidebar-user-name">Admin User</span>
+      <span class="sidebar-user-role">Super Admin</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ul>
+      <li class="nav-item active has-sub open">
+        <a href="#" class="nav-link">
+          <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
+          <span class="nav-label">Dashboard</span>
+          <span class="nav-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+        </a>
+        <ul class="sub-menu">
+          <li class="active"><a href="#">Admin Dashboard</a></li>
+          <li><a href="#">Admin Dashboard 2</a></li>
+          <li><a href="#">Sales Dashboard</a></li>
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="nav-link">
+          <span class="nav-icon"><i class="fa-solid fa-user-shield"></i></span>
+          <span class="nav-label">Super Admin</span>
+          <span class="nav-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        </a>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="nav-link">
+          <span class="nav-icon"><i class="fa-solid fa-grid-2"></i></span>
+          <span class="nav-label">Application</span>
+          <span class="nav-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        </a>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="nav-link">
+          <span class="nav-icon"><i class="fa-solid fa-table-cells-large"></i></span>
+          <span class="nav-label">Layouts</span>
+          <span class="nav-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        </a>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="nav-link">
+          <span class="nav-icon"><i class="fa-solid fa-chart-bar"></i></span>
+          <span class="nav-label">Inventory Report</span>
+          <span class="nav-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        </a>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="nav-link">
+          <span class="nav-icon"><i class="fa-solid fa-box"></i></span>
+          <span class="nav-label">Products</span>
+          <span class="nav-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="nav-divider"></div>
+
+    <ul>
+      <li class="nav-item has-sub">
+        <a href="#" class="nav-link">
+          <span class="nav-icon"><i class="fa-solid fa-gear"></i></span>
+          <span class="nav-label">Settings</span>
+          <span class="nav-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        </a>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="nav-link">
+          <span class="nav-icon"><i class="fa-solid fa-globe"></i></span>
+          <span class="nav-label">Website Settings</span>
+          <span class="nav-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link logout-link">
+          <span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+          <span class="nav-label">Logout</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="main-wrapper">
+
+  <!-- DESKTOP TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle-desk" id="sidebarToggleDesk">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="topbar-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search here" />
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn"><i class="fa-regular fa-envelope"></i><span class="badge">3</span></button>
+      <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="badge">5</span></button>
+      <div class="user-avatar">
+        <img src="https://i.pravatar.cc/40?img=68" alt="User" />
+      </div>
+      <button class="icon-btn"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <main class="content">
+
+    <!-- PAGE TITLE (mobile) -->
+    <div class="page-title-mob">
+      <h1>Dashboard</h1>
+      <p>Welcome back, Admin</p>
+    </div>
+
+    <!-- STAT CARDS -->
+    <section class="stats-grid">
+
+      <div class="stat-card" data-target="9458798" data-prefix="$">
+        <div class="stat-icon teal">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div class="stat-body">
+          <div class="stat-top">
+            <div>
+              <p class="stat-label">Profit</p>
+              <h2 class="stat-value">$0</h2>
+            </div>
+            <button class="more-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+          </div>
+          <div class="stat-footer up">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+            <span>+35% vs Last Month</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card" data-target="48988" data-prefix="$" data-suffix=".78">
+        <div class="stat-icon green">
+          <i class="fa-regular fa-clock"></i>
+        </div>
+        <div class="stat-body">
+          <div class="stat-top">
+            <div>
+              <p class="stat-label">Invoice Due</p>
+              <h2 class="stat-value">$0</h2>
+            </div>
+            <button class="more-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+          </div>
+          <div class="stat-footer up">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+            <span>+35% vs Last Month</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card" data-target="8980097" data-prefix="$">
+        <div class="stat-icon orange">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </div>
+        <div class="stat-body">
+          <div class="stat-top">
+            <div>
+              <p class="stat-label">Total Expenses</p>
+              <h2 class="stat-value">$0</h2>
+            </div>
+            <button class="more-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+          </div>
+          <div class="stat-footer up">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+            <span>+35% vs Last Month</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card" data-target="78458798" data-prefix="$">
+        <div class="stat-icon purple">
+          <i class="fa-solid fa-hashtag"></i>
+        </div>
+        <div class="stat-body">
+          <div class="stat-top">
+            <div>
+              <p class="stat-label">Payment Returns</p>
+              <h2 class="stat-value">$0</h2>
+            </div>
+            <button class="more-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+          </div>
+          <div class="stat-footer down">
+            <i class="fa-solid fa-arrow-trend-down"></i>
+            <span>-20% vs Last Month</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CHARTS ROW -->
+    <section class="charts-row">
+
+      <!-- Sales & Purchase Chart -->
+      <div class="chart-card sales-chart">
+        <div class="chart-header">
+          <h3>Sales &amp; Purchase</h3>
+          <div class="chart-header-right">
+            <div class="chart-legend">
+              <span class="legend-dot blue"></span><span>Purchase</span>
+              <span class="legend-dot cyan"></span><span>Sales</span>
+            </div>
+            <div class="chart-actions">
+              <select class="period-select">
+                <option>This Year</option>
+                <option>Last Year</option>
+                <option>This Month</option>
+              </select>
+              <button class="more-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="chart-body">
+          <canvas id="salesChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Top Categories -->
+      <div class="chart-card categories-chart">
+        <div class="chart-header">
+          <h3>Top Categories</h3>
+          <select class="period-select">
+            <option>Weekly</option>
+            <option>Monthly</option>
+            <option>Yearly</option>
+          </select>
+        </div>
+        <div class="donut-wrapper">
+          <div class="donut-container">
+            <canvas id="donutChart"></canvas>
+            <div class="donut-center">
+              <span class="donut-value">1000</span>
+              <span class="donut-sub">Top Score</span>
+            </div>
+          </div>
+          <div class="categories-list">
+            <div class="cat-item">
+              <div class="cat-info">
+                <span class="cat-color" style="background:#4e9ef7"></span>
+                <span class="cat-name">Electronics</span>
+                <strong class="cat-num">698</strong>
+              </div>
+              <div class="cat-bar-wrap">
+                <div class="cat-bar" style="width:70%;background:#4e9ef7"></div>
+              </div>
+            </div>
+            <div class="cat-item">
+              <div class="cat-info">
+                <span class="cat-color" style="background:#f9a825"></span>
+                <span class="cat-name">Sports</span>
+                <strong class="cat-num">545</strong>
+              </div>
+              <div class="cat-bar-wrap">
+                <div class="cat-bar" style="width:55%;background:#f9a825"></div>
+              </div>
+            </div>
+            <div class="cat-item">
+              <div class="cat-info">
+                <span class="cat-color" style="background:#26c6da"></span>
+                <span class="cat-name">Lifestyles</span>
+                <strong class="cat-num">455</strong>
+              </div>
+              <div class="cat-bar-wrap">
+                <div class="cat-bar" style="width:45%;background:#26c6da"></div>
+              </div>
+            </div>
+            <div class="cat-divider"></div>
+            <div class="cat-totals">
+              <div class="cat-total-item">
+                <span class="cat-dot dark"></span>
+                <span>Total Categories</span>
+                <strong>690</strong>
+              </div>
+              <div class="cat-total-item">
+                <span class="cat-dot orange"></span>
+                <span>Total Products</span>
+                <strong>7899</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RECENT TRANSACTIONS -->
+    <section class="transactions-card">
+      <div class="tx-header">
+        <h3>Recent Transactions</h3>
+        <a href="#" class="view-all">View All</a>
+      </div>
+
+      <div class="tx-tabs-wrap">
+        <div class="tx-tabs">
+          <button class="tab-btn active" data-tab="sale">Sale</button>
+          <button class="tab-btn" data-tab="purchase">Purchase</button>
+          <button class="tab-btn" data-tab="quotation">Quotation</button>
+          <button class="tab-btn" data-tab="expenses">Expenses</button>
+          <button class="tab-btn" data-tab="invoices">Invoices</button>
+        </div>
+      </div>
+
+      <!-- DESKTOP TABLE -->
+      <div class="tx-table-wrapper desktop-table">
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="txTableBody">
+            <tr>
+              <td><div class="customer-cell"><img src="https://i.pravatar.cc/36?img=1" alt=""/><div><span class="cust-name">Andrea Willer</span><span class="cust-id">#114589</span></div></div></td>
+              <td>24 May 2025</td>
+              <td><span class="badge-status completed">Completed</span></td>
+              <td class="tx-total">$4,560</td>
+            </tr>
+            <tr>
+              <td><div class="customer-cell"><img src="https://i.pravatar.cc/36?img=3" alt=""/><div><span class="cust-name">Timothy Sandsr</span><span class="cust-id">#114589</span></div></div></td>
+              <td>23 May 2025</td>
+              <td><span class="badge-status completed">Completed</span></td>
+              <td class="tx-total">$3,569</td>
+            </tr>
+            <tr>
+              <td><div class="customer-cell"><img src="https://i.pravatar.cc/36?img=5" alt=""/><div><span class="cust-name">Bonnie Rodrigues</span><span class="cust-id">#114589</span></div></div></td>
+              <td>22 May 2025</td>
+              <td><span class="badge-status draft">Draft</span></td>
+              <td class="tx-total">$4,560</td>
+            </tr>
+            <tr>
+              <td><div class="customer-cell"><img src="https://i.pravatar.cc/36?img=8" alt=""/><div><span class="cust-name">Randy McCree</span><span class="cust-id">#114589</span></div></div></td>
+              <td>21 May 2025</td>
+              <td><span class="badge-status completed">Completed</span></td>
+              <td class="tx-total">$2,155</td>
+            </tr>
+            <tr>
+              <td><div class="customer-cell"><img src="https://i.pravatar.cc/36?img=10" alt=""/><div><span class="cust-name">Lisa Monroe</span><span class="cust-id">#114590</span></div></div></td>
+              <td>20 May 2025</td>
+              <td><span class="badge-status pending">Pending</span></td>
+              <td class="tx-total">$1,890</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- MOBILE CARDS LIST -->
+      <div class="tx-mobile-list">
+        <div class="tx-mob-card">
+          <div class="tx-mob-left">
+            <img src="https://i.pravatar.cc/44?img=1" alt=""/>
+            <div>
+              <span class="cust-name">Andrea Willer</span>
+              <span class="cust-id">#114589 · 24 May 2025</span>
+            </div>
+          </div>
+          <div class="tx-mob-right">
+            <span class="tx-total">$4,560</span>
+            <span class="badge-status completed">Completed</span>
+          </div>
+        </div>
+        <div class="tx-mob-card">
+          <div class="tx-mob-left">
+            <img src="https://i.pravatar.cc/44?img=3" alt=""/>
+            <div>
+              <span class="cust-name">Timothy Sandsr</span>
+              <span class="cust-id">#114589 · 23 May 2025</span>
+            </div>
+          </div>
+          <div class="tx-mob-right">
+            <span class="tx-total">$3,569</span>
+            <span class="badge-status completed">Completed</span>
+          </div>
+        </div>
+        <div class="tx-mob-card">
+          <div class="tx-mob-left">
+            <img src="https://i.pravatar.cc/44?img=5" alt=""/>
+            <div>
+              <span class="cust-name">Bonnie Rodrigues</span>
+              <span class="cust-id">#114589 · 22 May 2025</span>
+            </div>
+          </div>
+          <div class="tx-mob-right">
+            <span class="tx-total">$4,560</span>
+            <span class="badge-status draft">Draft</span>
+          </div>
+        </div>
+        <div class="tx-mob-card">
+          <div class="tx-mob-left">
+            <img src="https://i.pravatar.cc/44?img=8" alt=""/>
+            <div>
+              <span class="cust-name">Randy McCree</span>
+              <span class="cust-id">#114589 · 21 May 2025</span>
+            </div>
+          </div>
+          <div class="tx-mob-right">
+            <span class="tx-total">$2,155</span>
+            <span class="badge-status completed">Completed</span>
+          </div>
+        </div>
+        <div class="tx-mob-card">
+          <div class="tx-mob-left">
+            <img src="https://i.pravatar.cc/44?img=10" alt=""/>
+            <div>
+              <span class="cust-name">Lisa Monroe</span>
+              <span class="cust-id">#114590 · 20 May 2025</span>
+            </div>
+          </div>
+          <div class="tx-mob-right">
+            <span class="tx-total">$1,890</span>
+            <span class="badge-status pending">Pending</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <a href="#" class="bottom-nav-item active">
+    <i class="fa-solid fa-gauge-high"></i>
+    <span>Dashboard</span>
+  </a>
+  <a href="#" class="bottom-nav-item">
+    <i class="fa-solid fa-box"></i>
+    <span>Products</span>
+  </a>
+  <a href="#" class="bottom-nav-item bottom-nav-center">
+    <div class="bottom-nav-fab">
+      <i class="fa-solid fa-plus"></i>
+    </div>
+  </a>
+  <a href="#" class="bottom-nav-item">
+    <i class="fa-solid fa-chart-bar"></i>
+    <span>Reports</span>
+  </a>
+  <a href="#" class="bottom-nav-item">
+    <i class="fa-solid fa-gear"></i>
+    <span>Settings</span>
+  </a>
+</nav>
+
+<!-- PWA Install Banner -->
+<div class="pwa-banner" id="pwaBanner">
+  <div class="pwa-banner-icon"><i class="fa-solid fa-layer-group"></i></div>
+  <div class="pwa-banner-text">
+    <strong>Install App</strong>
+    <span>Add to home screen for quick access</span>
+  </div>
+  <button class="pwa-install-btn" id="pwaInstallBtn">Install</button>
+  <button class="pwa-close-btn" id="pwaBannerClose"><i class="fa-solid fa-xmark"></i></button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
